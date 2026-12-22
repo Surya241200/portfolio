@@ -7,7 +7,7 @@ A fully animated, interactive portfolio website for **Surya Palanisamy**, Java F
 ## Highlights
 
 - **Premium typography** — Space Grotesk headings, Plus Jakarta Sans body, JetBrains Mono for code/labels
-- **Technology icons everywhere** — Devicon CDN icons on keycaps, skill panel, marquee, tech grid and project/experience tags, with text/emoji fallback if an icon fails
+- **Technology icons everywhere** — Devicon CDN icons on keycaps, skill panel, marquee, grouped complete-stack list inside the same Tech Stack section and project/experience tags, with text/emoji fallback if an icon fails
 - **Animated project showcases** (pure CSS/SVG/JS recreations, no external images):
   - 🌊 **Ocean Tracking** — animated SVG route map with a moving vessel, live event feed, speed/ETA/status cards
   - 📄 **Inquiry-to-Quote** — looping Inquiry → Draft → Sent → Approved workflow, quote line items with counting total

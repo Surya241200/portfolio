@@ -66,20 +66,29 @@
     maven: { name: "Maven", icon: "maven/maven-original.svg" }
   };
 
-  /* Hero icons + marquee + tech grid + tags */
+  /* Hero icons + slim marquee + grouped stack list + tags */
   document.getElementById("heroIcons").innerHTML =
     ["java", "spring", "react", "kafka", "postgresql", "typescript", "docker", "git"].map(function (k) {
       return iconImg(TECH[k].icon, TECH[k].name);
     }).join("");
 
-  var marqueeKeys = ["java", "spring", "react", "kafka", "postgresql", "microservices", "typescript", "security", "hibernate", "mongodb", "nodejs", "nextjs", "docker", "git"];
+  var marqueeKeys = ["java", "spring", "react", "kafka", "postgresql", "typescript", "docker", "git"];
   var marqueeHTML = marqueeKeys.map(function (k) {
     return "<span>" + iconImg(TECH[k].icon, TECH[k].name) + TECH[k].name.toUpperCase() + "</span>";
   }).join("");
   document.getElementById("marqueeTrack").innerHTML = marqueeHTML + marqueeHTML;
 
-  document.getElementById("techGrid").innerHTML = Object.keys(TECH).map(function (k) {
-    return '<div class="tech-chip">' + iconImg(TECH[k].icon, TECH[k].name) + "<span>" + TECH[k].name + "</span></div>";
+  var TECH_GROUPS = [
+    { title: "Backend", icon: "⚙️", keys: ["java", "spring", "security", "hibernate", "microservices", "nodejs", "nestjs", "express"] },
+    { title: "Frontend", icon: "🎨", keys: ["react", "typescript", "javascript", "nextjs", "redux", "html5", "css3", "tailwind"] },
+    { title: "Data & Messaging", icon: "🗄️", keys: ["postgresql", "mongodb", "kafka"] },
+    { title: "Tools", icon: "🧰", keys: ["docker", "git", "maven", "swagger", "postman", "intellij", "vscode", "linux"] }
+  ];
+  document.getElementById("techGroups").innerHTML = TECH_GROUPS.map(function (g) {
+    return '<div class="tech-group"><h4>' + g.icon + " " + g.title + '</h4><ul>' +
+      g.keys.map(function (k) {
+        return "<li>" + iconImg(TECH[k].icon, TECH[k].name) + "<span>" + TECH[k].name + "</span></li>";
+      }).join("") + "</ul></div>";
   }).join("");
 
   document.querySelectorAll("[data-tags]").forEach(function (el) {
