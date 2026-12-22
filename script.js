@@ -225,73 +225,77 @@
     else { runMilestones(); setInterval(runMilestones, 2400); }
   }
 
-  /* Inquiry-to-Quote workflow loop */
+  /* Flipping portrait */
+  var flip = document.getElementById("portraitFlip");
+  if (flip) flip.addEventListener("click", function () {
+    var on = flip.classList.toggle("flipped");
+    flip.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  /* Inquiry-to-Quote flow: email -> LLM extract -> rates -> best-rate quote */
   var steps = document.querySelectorAll("#workflow .wf-step");
   var lines = document.querySelectorAll("#workflow .wf-line");
+  var stages = document.querySelectorAll(".quote-stage");
   var status = document.getElementById("quoteStatus");
   var sendBtn = document.getElementById("sendBtn");
   var totalEl = document.getElementById("quoteTotal");
   var TOTAL = 289395;
   function countTotal() {
-    if (reduced) { totalEl.textContent = "₹" + TOTAL.toLocaleString("en-IN"); return; }
+    if (!totalEl) return;
+    if (reduced) { totalEl.textContent = "\u20B9" + TOTAL.toLocaleString("en-IN"); return; }
     var start = null;
     function step(ts) {
       if (!start) start = ts;
-      var p = Math.min((ts - start) / 1500, 1);
-      totalEl.textContent = "₹" + Math.round(TOTAL * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN");
-      if (p < 1) requestAnimationFrame(step);
+      var pr = Math.min((ts - start) / 1300, 1);
+      totalEl.textContent = "\u20B9" + Math.round(TOTAL * (1 - Math.pow(1 - pr, 3))).toLocaleString("en-IN");
+      if (pr < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
-  var stage = 0;
-  var stageNames = ["INQUIRY", "DRAFT", "SENT", "APPROVED ✓"];
-  function runWorkflow() {
-    steps.forEach(function (s, i) { s.classList.toggle("active", i <= stage); });
-    lines.forEach(function (l, i) { l.classList.toggle("done", i < stage); });
-    status.textContent = stageNames[stage];
-    status.className = "quote-status" + (stage === 2 ? " sent" : stage === 3 ? " approved" : "");
-    if (stage === 1) countTotal();
-    if (stage === 2 && sendBtn) {
-      sendBtn.classList.add("pressed");
-      setTimeout(function () { sendBtn.classList.remove("pressed"); }, 350);
-      sendBtn.textContent = "Quote sent ✓";
-    }
-    if (stage === 0 && sendBtn) sendBtn.textContent = "Send quote →";
-    stage = (stage + 1) % 4;
+  var qStage = 0;
+  var qNames = ["1 \u00B7 EMAIL INQUIRY", "2 \u00B7 LLM EXTRACTS", "3 \u00B7 RATES: SPOT / CONTRACT / AGENT", "4 \u00B7 BEST-RATE QUOTE \u2713"];
+  function runQuote() {
+    steps.forEach(function (el, i) { el.classList.toggle("active", i <= qStage); });
+    lines.forEach(function (el, i) { el.classList.toggle("done", i < qStage); });
+    stages.forEach(function (el, i) { el.classList.toggle("active", i === qStage); });
+    if (status) { status.textContent = qNames[qStage]; status.className = "quote-status" + (qStage === 3 ? " approved" : qStage === 2 ? " sent" : ""); }
+    if (qStage === 3) { countTotal(); if (sendBtn) { sendBtn.textContent = "Quote sent \u2713"; } }
+    if (qStage === 0 && sendBtn) sendBtn.textContent = "Send quote \u2192";
+    qStage = (qStage + 1) % 4;
   }
-  if (steps.length) {
-    if (reduced) { stage = 3; runWorkflow(); }
-    else { runWorkflow(); setInterval(runWorkflow, 2200); }
+  if (stages.length) {
+    if (reduced) { qStage = 3; runQuote(); }
+    else { runQuote(); setInterval(runQuote, 3000); }
   }
 
-  /* EVINDIA finder + news */
-  var budgetBar = document.getElementById("budgetBar"), budgetKnob = document.getElementById("budgetKnob"), budgetVal = document.getElementById("budgetVal");
-  var rangeBar = document.getElementById("rangeBar"), rangeKnob = document.getElementById("rangeKnob"), rangeVal = document.getElementById("rangeVal");
-  var finderStates = [
-    { b: 62, bl: "₹15 Lakh", r: 70, rl: "350 km" },
-    { b: 38, bl: "₹10 Lakh", r: 48, rl: "240 km" },
-    { b: 84, bl: "₹22 Lakh", r: 92, rl: "460 km" },
-    { b: 22, bl: "₹6 Lakh", r: 30, rl: "150 km" }
-  ];
-  var fi = 0;
-  function runFinder() {
-    var s = finderStates[fi % finderStates.length]; fi++;
-    if (budgetBar) { budgetBar.style.width = s.b + "%"; budgetKnob.style.left = s.b + "%"; budgetVal.textContent = s.bl; }
-    if (rangeBar) { rangeBar.style.width = s.r + "%"; rangeKnob.style.left = s.r + "%"; rangeVal.textContent = s.rl; }
+  /* EVINDIA cycling tabs: dealers / availability / news+blogs / offers */
+  var evTabs = document.querySelectorAll(".ev-tab");
+  var evPanels = document.querySelectorAll(".ev-panel");
+  var evIdx = 0, evTimer = null;
+  function showEv(i) {
+    evIdx = i;
+    evTabs.forEach(function (t, j) { t.classList.toggle("active", j === i); });
+    evPanels.forEach(function (pn, j) { pn.classList.toggle("active", j === i); });
   }
-  runFinder();
-  if (!reduced) setInterval(runFinder, 3000);
+  function cycleEv() { showEv((evIdx + 1) % evPanels.length); }
+  evTabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      showEv(i);
+      if (evTimer) { clearInterval(evTimer); if (!reduced) evTimer = setInterval(cycleEv, 3400); }
+    });
+  });
+  if (evPanels.length && !reduced) evTimer = setInterval(cycleEv, 3400);
   var news = [
-    "New fast-charging stations announced across Tamil Nadu highways…",
-    "EV sales in India cross a new monthly record, led by e-scooters…",
-    "Battery prices fall again — longer range at lower prices…",
-    "Chennai gets 50 new public EV charging points this quarter…"
+    "Location-based dealers near you \u2014 Chennai, Bengaluru, Ahmedabad\u2026",
+    "EV availability updated by dealers in your city\u2026",
+    "EV news & blogs: charging, range guides, launches\u2026",
+    "Offers: festive discounts, exchange bonus, charging credits\u2026"
   ];
   var ni = 0, newsEl = document.getElementById("evNews");
   if (newsEl && !reduced) setInterval(function () {
     newsEl.style.opacity = 0;
     setTimeout(function () { ni = (ni + 1) % news.length; newsEl.textContent = news[ni]; newsEl.style.opacity = 1; }, 400);
-  }, 4200);
+  }, 3400);
 
   var progress = document.querySelector(".scroll-progress");
   var laptop = document.getElementById("laptopEl");

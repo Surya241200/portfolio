@@ -43,8 +43,14 @@
       </div>
     </div>
     <div class="hero-card reveal">
-      <div class="portrait-wrap" aria-label="Photo of Surya Palanisamy">
-        <div class="portrait-ring"><img class="portrait" src="surya.jpg" alt="Surya Palanisamy"></div>
+      <div class="portrait-wrap">
+        <button type="button" class="portrait-flip" id="portraitFlip" aria-label="Flip profile photo" aria-pressed="false" title="Click to flip">
+          <span class="portrait-ring portrait-inner">
+            <span class="portrait-face portrait-front"><img class="portrait" src="surya.jpg" alt="Surya Palanisamy"></span>
+            <span class="portrait-face portrait-back"><img class="portrait" src="surya-linkedin.jpg" alt="Surya Palanisamy, LinkedIn photo"></span>
+          </span>
+          <span class="flip-hint">↻ Click to flip</span>
+        </button>
         <span class="orbit-badge ob1" title="Java">☕</span>
         <span class="orbit-badge ob2" title="React">⚛️</span>
         <span class="orbit-badge ob3" title="Kafka">≋</span>
@@ -229,32 +235,55 @@
       <div class="showcase-copy">
         <p class="project-tag">INTEMO · MICROSERVICES · REACT</p>
         <h3>📄 Inquiry-to-Quote</h3>
-        <p>Enterprise logistics quoting, from customer inquiry to approved quote. Sales teams build line items, the system calculates totals server-side, and every quote moves through a clear approval workflow.</p>
+        <p>An inquiry arrives by <b>email</b>, an <b>LLM extracts</b> the shipment details, rates are fetched from <b>spot, contract and agent</b> sources, and the quote is built from the <b>best available rate</b> — then sent for approval.</p>
         <ul class="feature-list">
-          <li>🧮 Server-side pricing &amp; totals</li>
-          <li>🔐 Spring Security + role-based access</li>
-          <li>🤖 Spring AI / LLM-assisted workflows</li>
+          <li>✉️ Inquiry received by email</li>
+          <li>🤖 LLM extracts origin, destination, container, cargo &amp; weight</li>
+          <li>💱 Rates from spot, contract &amp; agent sources</li>
+          <li>🏆 Best rate selected → quote built &amp; sent</li>
         </ul>
         <div class="tags" data-tags="java,spring,react,postgresql,typescript"></div>
         <span class="project-note">● Production system</span>
       </div>
-      <div class="mock quote-mock" aria-hidden="true">
-        <div class="mock-head">📄 QUOTE #Q-2841 <span class="quote-status" id="quoteStatus">DRAFT</span></div>
+      <div class="mock quote-mock" id="quoteMock">
+        <div class="mock-head">📄 INQUIRY → QUOTE <span class="quote-status" id="quoteStatus">1 · EMAIL</span></div>
         <div class="workflow" id="workflow">
-          <div class="wf-step active"><i>1</i><span>Inquiry</span></div><div class="wf-line"><i></i></div>
-          <div class="wf-step"><i>2</i><span>Draft</span></div><div class="wf-line"><i></i></div>
-          <div class="wf-step"><i>3</i><span>Sent</span></div><div class="wf-line"><i></i></div>
-          <div class="wf-step"><i>4</i><span>Approved ✓</span></div>
+          <div class="wf-step active"><i>✉️</i><span>Email inquiry</span></div><div class="wf-line"><i></i></div>
+          <div class="wf-step"><i>🤖</i><span>LLM extracts</span></div><div class="wf-line"><i></i></div>
+          <div class="wf-step"><i>💱</i><span>Rates fetched</span></div><div class="wf-line"><i></i></div>
+          <div class="wf-step"><i>🏆</i><span>Best-rate quote</span></div>
         </div>
-        <div class="quote-card">
-          <div class="quote-row head"><span>Line item</span><span>Qty</span><span>Amount</span></div>
-          <div class="quote-row"><span>🚢 Ocean freight — Chennai → Singapore</span><span>2 TEU</span><span>₹1,84,000</span></div>
-          <div class="quote-row"><span>🏭 Warehousing &amp; handling</span><span>14 days</span><span>₹42,500</span></div>
-          <div class="quote-row"><span>🚚 Last-mile delivery</span><span>1</span><span>₹18,750</span></div>
-          <div class="quote-row tax"><span>GST (18%)</span><span></span><span>₹44,145</span></div>
-          <div class="quote-total"><span>Total</span><b id="quoteTotal">₹0</b></div>
+        <div class="quote-stage" data-stage="0">
+          <div class="email-card"><div class="email-head">✉️ New inquiry <span>just now</span></div>
+          <p><b>From:</b> customer@shipper.com<br><b>Subject:</b> Rate request — Chennai to Singapore<br>“Please quote 2×40ft containers, electronics, 18,500 kg, ready next week…”</p></div>
         </div>
-        <div class="quote-actions"><span class="qa-btn ghost-btn">Save draft</span><span class="qa-btn send-btn" id="sendBtn">Send quote →</span></div>
+        <div class="quote-stage" data-stage="1">
+          <p class="stage-label">🤖 LLM extracting shipment details<span class="scan-dots">…</span></p>
+          <div class="extract-grid">
+            <div><small>ORIGIN</small><b>Chennai, IN</b></div><div><small>DESTINATION</small><b>Singapore, SG</b></div>
+            <div><small>CONTAINER</small><b>2 × 40ft HC</b></div><div><small>CARGO</small><b>Electronics</b></div>
+            <div><small>WEIGHT</small><b>18,500 kg</b></div><div><small>READY DATE</small><b>Next week</b></div>
+          </div><div class="scan-bar"><i></i></div>
+        </div>
+        <div class="quote-stage" data-stage="2">
+          <p class="stage-label">💱 Fetching rates from multiple sources…</p>
+          <div class="rate-cards">
+            <div class="rate-card" data-rate="198000"><small>⚡ SPOT RATE</small><b>₹1,98,000</b><span>Live market</span></div>
+            <div class="rate-card best" data-rate="184000"><small>📜 CONTRACT RATE</small><b>₹1,84,000</b><span>Negotiated</span><em>★ BEST</em></div>
+            <div class="rate-card" data-rate="191500"><small>🧑‍💼 AGENT RATES</small><b>₹1,91,500</b><span>3 agents quoted</span></div>
+          </div>
+        </div>
+        <div class="quote-stage" data-stage="3">
+          <p class="stage-label">🏆 Quote built from the best rate — contract ₹1,84,000</p>
+          <div class="quote-card">
+            <div class="quote-row"><span>🚢 Ocean freight (best contract rate)</span><span>2 TEU</span><span>₹1,84,000</span></div>
+            <div class="quote-row"><span>🏭 Handling &amp; documentation</span><span></span><span>₹42,500</span></div>
+            <div class="quote-row"><span>🚚 Delivery &amp; charges</span><span></span><span>₹18,750</span></div>
+            <div class="quote-row tax"><span>GST (18%)</span><span></span><span>₹44,145</span></div>
+            <div class="quote-total"><span>Total quote</span><b id="quoteTotal">₹0</b></div>
+          </div>
+          <div class="quote-actions"><span class="qa-btn send-btn" id="sendBtn">Send quote →</span><span class="qa-btn approved-btn">Approved ✓</span></div>
+        </div>
       </div>
     </article>
 
@@ -263,34 +292,53 @@
       <div class="showcase-copy">
         <p class="project-tag">EVINDIA · EV MARKETPLACE</p>
         <h3>⚡ EVINDIA</h3>
-        <p>India's EV discovery platform — find electric cars, bikes and scooters by budget and range, compare models, and stay updated with EV news. Built full-stack with React, Next.js and Node services.</p>
+        <p>India's EV information platform — <b>location-based EV dealers</b>, <b>vehicle availability</b>, <b>EV news, blogs and offers</b> in one place. Built full-stack with React, Next.js and Node services.</p>
         <ul class="feature-list">
-          <li>🔋 Budget &amp; range finder</li>
-          <li>🚗 EV catalogue, comparison &amp; news</li>
-          <li>🔐 Authentication &amp; marketplace APIs</li>
+          <li>📍 Location-based EV dealers near you</li>
+          <li>🚗 EV vehicles &amp; live availability</li>
+          <li>📰 EV news &amp; blogs</li>
+          <li>🎁 Offers from dealers &amp; brands</li>
         </ul>
         <div class="tags" data-tags="react,nextjs,nodejs,mongodb,javascript"></div>
         <a class="project-link" href="https://evindia.online" target="_blank" rel="noopener">Visit evindia.online ↗</a>
       </div>
-      <div class="mock ev-mock" aria-hidden="true">
+      <div class="mock ev-mock" id="evMock">
         <div class="browser-bar"><i></i><i></i><i></i><span>🔒 evindia.online</span></div>
         <div class="ev-hero">
           <p class="ev-logo">⚡ EV<span>INDIA</span></p>
-          <h4>Find your perfect<br>Electric Vehicle</h4>
-          <p>India's EV marketplace — cars, bikes &amp; scooters</p>
+          <h4>Dealers, vehicles, news<br>&amp; offers — near you.</h4>
         </div>
-        <div class="ev-finder">
-          <div class="ev-slider-row"><span>💰 Budget</span><b id="budgetVal">₹15 Lakh</b></div>
-          <div class="ev-slider"><i id="budgetBar"></i><em id="budgetKnob"></em></div>
-          <div class="ev-slider-row"><span>🔋 Range</span><b id="rangeVal">350 km</b></div>
-          <div class="ev-slider"><i id="rangeBar"></i><em id="rangeKnob"></em></div>
+        <div class="ev-tabs" id="evTabs" role="tablist" aria-label="EVINDIA features">
+          <button type="button" class="ev-tab active" data-ev="0">📍 Dealers</button>
+          <button type="button" class="ev-tab" data-ev="1">🚗 Availability</button>
+          <button type="button" class="ev-tab" data-ev="2">📰 News &amp; Blogs</button>
+          <button type="button" class="ev-tab" data-ev="3">🎁 Offers</button>
         </div>
-        <div class="ev-cards">
-          <div class="ev-card"><div class="ev-art">🚗</div><b>Electric SUV</b><small>₹14.9 L · 420 km</small><span class="ev-badge">Best match</span></div>
-          <div class="ev-card"><div class="ev-art">🛵</div><b>E-Scooter</b><small>₹1.2 L · 110 km</small><span class="ev-badge alt">City pick</span></div>
-          <div class="ev-card"><div class="ev-art">🏍️</div><b>E-Bike</b><small>₹1.8 L · 160 km</small><span class="ev-badge alt">Sport</span></div>
+        <div class="ev-panel active" data-evpanel="0">
+          <div class="ev-city-row"><span>📍 Your city</span><b id="evCity">Chennai</b><span class="ev-city-chips"><i>Chennai</i><i>Bengaluru</i><i>Ahmedabad</i></span></div>
+          <div class="ev-map"><span class="ev-pin p1">📍<small>Anna Nagar</small></span><span class="ev-pin p2">📍<small>OMR</small></span><span class="ev-pin p3">📍<small>Guindy</small></span><span class="ev-you">◎ You</span></div>
+          <div class="ev-dealer"><b>Green Motors EV</b><span>2.4 km · Cars &amp; scooters</span><em>Open now</em></div>
+          <div class="ev-dealer"><b>VoltPoint Chennai</b><span>4.1 km · Bikes &amp; charging</span><em>Open now</em></div>
         </div>
-        <div class="ev-news"><span>📰 EV News</span><p id="evNews">New fast-charging stations announced across Tamil Nadu highways…</p></div>
+        <div class="ev-panel" data-evpanel="1">
+          <div class="ev-cards">
+            <div class="ev-card"><div class="ev-art">🚗</div><b>Electric SUV</b><small>₹14.9 L · 420 km</small><span class="ev-badge">✓ In stock · Chennai</span></div>
+            <div class="ev-card"><div class="ev-art">🛵</div><b>E-Scooter</b><small>₹1.2 L · 110 km</small><span class="ev-badge">✓ Available</span></div>
+            <div class="ev-card"><div class="ev-art">🏍️</div><b>E-Bike</b><small>₹1.8 L · 160 km</small><span class="ev-badge alt">⏳ Arriving soon</span></div>
+          </div>
+          <p class="ev-note">Availability updates from dealers in your city.</p>
+        </div>
+        <div class="ev-panel" data-evpanel="2">
+          <div class="ev-article"><span>📰 EV NEWS</span><b>New fast-charging stations across Tamil Nadu highways</b><small>Today · 3 min read</small></div>
+          <div class="ev-article"><span>✍️ BLOG</span><b>Real-world range vs claimed range: what to check</b><small>Guide · 6 min read</small></div>
+          <div class="ev-article"><span>📰 EV NEWS</span><b>Battery prices fall again — longer range, lower prices</b><small>Yesterday · 4 min read</small></div>
+        </div>
+        <div class="ev-panel" data-evpanel="3">
+          <div class="ev-offer"><b>🎁 Festive offer</b><span>Up to ₹25,000 off + free home charger</span><em>Chennai dealers</em></div>
+          <div class="ev-offer"><b>⚡ Exchange bonus</b><span>Extra ₹10,000 on petrol-to-EV exchange</span><em>Limited period</em></div>
+          <div class="ev-offer"><b>🔋 Charging offer</b><span>3 months free fast-charging credits</span><em>New owners</em></div>
+        </div>
+        <div class="ev-news"><span>⚡ Live</span><p id="evNews">Location-based dealers, availability, news, blogs &amp; offers…</p></div>
       </div>
     </article>
   </section>
