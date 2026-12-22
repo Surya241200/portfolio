@@ -6,7 +6,8 @@
 <title>Surya Palanisamy — Java Full Stack Developer</title>
 <meta name="description" content="Surya Palanisamy, Java Full Stack Developer in Chennai. Java 21, Spring Boot microservices, React, Kafka and PostgreSQL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,23 +20,26 @@
   <nav>
     <a href="#about">About</a><a href="#keyboard">Stack</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </nav>
-  <a class="nav-cta" href="https://github.com/Surya241200" target="_blank" rel="noopener">GitHub ↗</a>
+  <div class="nav-actions">
+    <a class="nav-cta resume-cta" href="Surya_Palanisamy_Resume.pdf" download>↓ Resume</a>
+    <a class="nav-cta" href="https://github.com/Surya241200" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-copy reveal">
       <p class="eyebrow"><span class="dot"></span> Chennai, India · Java Full Stack Developer</p>
       <h1>Hi, I'm Surya.<br>I build <span class="grad">production<br>software.</span></h1>
       <p class="typing-line">&gt; <span id="typing"></span><span class="cursor">▌</span></p>
-      <p class="lede">5 years designing Spring Boot microservices, React products and Kafka event systems — currently leading a five-person team building logistics platforms at Intemo Technologies.</p>
+      <p class="lede">5 years designing Spring Boot microservices, React products and Kafka event systems — currently building logistics platforms at Intemo Technologies.</p>
       <div class="hero-btns">
         <a class="btn primary" href="#keyboard">Press my skills ⌨</a>
+        <a class="btn resume-btn" href="Surya_Palanisamy_Resume.pdf" download>↓ Download Resume</a>
         <a class="btn ghost" href="#projects">View projects ↓</a>
       </div>
       <div class="hero-meta">
-        <span><b>5+</b> years</span><span><b>2</b> products owned</span><span><b>5</b> engineers led</span>
+        <span><b>5+</b> years experience</span><span><b>3</b> products built</span><span><b>12+</b> core technologies</span>
       </div>
     </div>
     <div class="hero-card reveal" aria-hidden="true">
@@ -45,37 +49,33 @@
   String role = <span class="s">"Java Full Stack Developer"</span>;
   String[] stack = {<span class="s">"Java 21"</span>, <span class="s">"Spring Boot"</span>,
                     <span class="s">"React"</span>, <span class="s">"Kafka"</span>};
-  <span class="k">boolean</span> teamLead = <span class="k">true</span>;
+  String focus = <span class="s">"reliable, scalable products"</span>;
 
-  <span class="k">void</span> build() { ship(reliable, scalable); }
+  <span class="k">void</span> build() { ship(quality, ownership); }
 }</code></pre>
+        <div class="code-icons" id="heroIcons"></div>
       </div>
     </div>
     <a class="scroll-hint" href="#about" aria-label="Scroll down">⌄</a>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>JAVA 21 ✦ SPRING BOOT ✦ REACT ✦ KAFKA ✦ POSTGRESQL ✦ MICROSERVICES ✦ TYPESCRIPT ✦ REST APIS ✦ SPRING SECURITY ✦ </span>
-    <span>JAVA 21 ✦ SPRING BOOT ✦ REACT ✦ KAFKA ✦ POSTGRESQL ✦ MICROSERVICES ✦ TYPESCRIPT ✦ REST APIS ✦ SPRING SECURITY ✦ </span>
-  </div></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
-  <!-- ABOUT -->
   <section id="about" class="section">
     <p class="eyebrow reveal">01 · About</p>
     <h2 class="reveal">Engineer first,<br><span class="grad">product-minded always.</span></h2>
     <div class="about-grid">
       <p class="reveal">I'm a Java Full Stack Developer with 5 years of experience building enterprise web applications end to end — from Spring Boot microservices and Kafka event pipelines to React interfaces people use every day.</p>
-      <p class="reveal">At Intemo Technologies I lead the Inquiry-to-Quote team and work on Ocean Tracking, a live vessel-tracking platform. Before that I built EVINDIA, an EV e-commerce platform, from storefront to payments. I care about clean architecture, honest trade-offs and software that survives production.</p>
+      <p class="reveal">At Intemo Technologies I work on <b>Inquiry-to-Quote</b> and <b>Ocean Tracking</b>, a live vessel-tracking platform. Before that I built <b>EVINDIA</b>, an EV marketplace platform. I care about clean architecture, honest trade-offs and software that survives production.</p>
     </div>
     <div class="stats">
       <div class="stat reveal"><b data-count="5">0</b><span>Years of experience</span></div>
-      <div class="stat reveal"><b data-count="2">0</b><span>Products owned end to end</span></div>
-      <div class="stat reveal"><b data-count="5">0</b><span>Engineers led</span></div>
+      <div class="stat reveal"><b data-count="3">0</b><span>Products built end to end</span></div>
       <div class="stat reveal"><b data-count="12">0</b><span>Core technologies</span></div>
+      <div class="stat reveal"><b data-count="2">0</b><span>Domains — logistics &amp; EV</span></div>
     </div>
   </section>
 
-  <!-- KEYBOARD -->
   <section id="keyboard" class="section">
     <p class="eyebrow reveal">02 · Interactive stack</p>
     <h2 class="reveal">Every keycap is a skill.<br><span class="grad">Press one.</span></h2>
@@ -83,16 +83,17 @@
     <div class="keyboard-wrap reveal">
       <div class="keyboard" id="keyboardEl" role="group" aria-label="Skill keyboard"></div>
       <aside class="skill-panel" id="skillPanel" aria-live="polite">
+        <div class="skill-icon-wrap"><img id="skillIcon" alt="" width="54" height="54" onerror="this.style.display='none'"></div>
         <p class="skill-tag" id="skillTag">BACKEND</p>
         <h3 id="skillName">Java 21</h3>
-        <p id="skillDesc">My core language for five years — modern Java with records, sealed types, virtual threads awareness and deep Collections/concurrency knowledge.</p>
+        <p id="skillDesc"></p>
         <div class="skill-bar"><i id="skillBar"></i></div>
-        <p class="skill-level" id="skillLevel">Expert · 5 years</p>
+        <p class="skill-level" id="skillLevel"></p>
       </aside>
     </div>
+    <div class="tech-grid reveal" id="techGrid" aria-label="All technologies"></div>
   </section>
 
-  <!-- LAPTOP -->
   <section id="laptop" class="section laptop-section">
     <p class="eyebrow reveal">03 · Keep scrolling</p>
     <h2 class="reveal">The laptop boots<br><span class="grad">into my work.</span></h2>
@@ -103,10 +104,9 @@
             <div class="boot" id="bootText">$ surya --boot<br>loading projects…<br><span class="ok">● ready</span></div>
             <div class="screen-projects">
               <p class="screen-title">~/projects</p>
-              <div class="screen-row"><b>QuoteFlow</b><span>Spring Boot + React</span></div>
-              <div class="screen-row"><b>Inquiry-to-Quote</b><span>Microservices · Team lead</span></div>
-              <div class="screen-row"><b>Ocean Tracking</b><span>Kafka · Live vessel data</span></div>
-              <div class="screen-row"><b>EVINDIA</b><span>E-commerce · Payments</span></div>
+              <div class="screen-row"><b>🌊 Ocean Tracking</b><span>Kafka · Live vessel data</span></div>
+              <div class="screen-row"><b>📄 Inquiry-to-Quote</b><span>Microservices · React</span></div>
+              <div class="screen-row"><b>⚡ EVINDIA</b><span>EV marketplace · Payments</span></div>
             </div>
           </div>
         </div>
@@ -116,7 +116,6 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
   <section id="experience" class="section">
     <p class="eyebrow reveal">04 · Experience</p>
     <h2 class="reveal">The journey <span class="grad">so far.</span></h2>
@@ -125,76 +124,160 @@
       <article class="job reveal">
         <p class="job-date">DEC 2023 — PRESENT · CHENNAI</p>
         <h3>Full Stack Developer · Intemo Technologies</h3>
-        <p>Leading a five-person team on <b>Inquiry-to-Quote</b> — Java 21, Spring Boot microservices, Spring Cloud Gateway/Eureka, Spring Security, JPA/Hibernate, Kafka, PostgreSQL and React, with Spring AI / LLM integrations. Also building <b>Ocean Tracking</b> with Kafka, webhooks and AIS vessel data. Code reviews, release coordination and production support.</p>
-        <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>React</span><span>Kafka</span><span>PostgreSQL</span><span>Microservices</span></div>
+        <p>Building <b>Inquiry-to-Quote</b> — Java 21, Spring Boot microservices, Spring Cloud Gateway/Eureka, Spring Security, JPA/Hibernate, Kafka, PostgreSQL and React, with Spring AI / LLM integrations. Also building <b>Ocean Tracking</b> with Kafka, webhooks and AIS vessel data. Code reviews, release coordination and production support.</p>
+        <div class="tags" data-tags="java,spring,react,kafka,postgresql,microservices"></div>
       </article>
       <article class="job reveal">
         <p class="job-date">DEC 2021 — DEC 2023</p>
         <h3>Full Stack Developer · EVINDIA</h3>
-        <p>Built an EV e-commerce platform end to end — React/Next.js storefront, REST APIs, authentication, payment-gateway integration and order flows, with Node.js/Express and MongoDB services.</p>
-        <div class="tags"><span>React</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>Payments</span></div>
+        <p>Built an EV marketplace platform end to end — React/Next.js storefront, REST APIs, authentication, payment-gateway integration and order flows, with Node.js/Express and MongoDB services.</p>
+        <div class="tags" data-tags="react,nextjs,nodejs,mongodb,typescript"></div>
       </article>
       <article class="job reveal">
         <p class="job-date">2017 — 2021 · CHENNAI</p>
         <h3>BE Mechanical Engineering · Jeppiaar Engineering College</h3>
         <p>Engineering foundations — systems thinking, design trade-offs and problem solving that still shape how I architect software.</p>
-        <div class="tags"><span>Engineering</span><span>Systems thinking</span></div>
+        <div class="tags"><span>⚙️ Engineering</span><span>🧩 Systems thinking</span></div>
       </article>
     </div>
   </section>
 
-  <!-- PROJECTS -->
   <section id="projects" class="section">
     <p class="eyebrow reveal">05 · Projects</p>
-    <h2 class="reveal">Selected <span class="grad">work.</span></h2>
-    <div class="projects">
-      <article class="project tilt reveal">
-        <div class="project-art art1"><span>QF</span></div>
-        <p class="project-tag">OPEN SOURCE · GITHUB</p>
-        <h3>QuoteFlow</h3>
-        <p>Quote-workflow app — Draft → Sent → Approved/Rejected/Expired, line items, server-side totals, optimistic locking. Spring Boot 3 + React 18 + TypeScript, Kafka/PostgreSQL profiles, Docker.</p>
-        <a href="https://github.com/Surya241200/quoteflow" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </article>
-      <article class="project tilt reveal">
-        <div class="project-art art2"><span>IQ</span></div>
-        <p class="project-tag">INTEMO · TEAM LEAD</p>
-        <h3>Inquiry-to-Quote</h3>
-        <p>Enterprise logistics quoting platform. Microservices architecture, secure APIs, React front end and AI-assisted workflows, led end to end with a five-person team.</p>
-        <span class="project-note">Production system</span>
-      </article>
-      <article class="project tilt reveal">
-        <div class="project-art art3"><span>OT</span></div>
-        <p class="project-tag">INTEMO · REAL-TIME</p>
-        <h3>Ocean Tracking</h3>
-        <p>Live vessel tracking with Kafka event streams, webhooks and AIS integrations — high-throughput position data processed and served in real time.</p>
-        <span class="project-note">Production system</span>
-      </article>
-      <article class="project tilt reveal">
-        <div class="project-art art4"><span>EV</span></div>
-        <p class="project-tag">EVINDIA · E-COMMERCE</p>
-        <h3>EVINDIA</h3>
-        <p>EV e-commerce platform — product catalogue, cart, checkout and payments, built full-stack with React, Next.js and Node services.</p>
-        <span class="project-note">Production system</span>
-      </article>
-    </div>
+    <h2 class="reveal">Selected <span class="grad">work, in motion.</span></h2>
+    <p class="section-lede reveal">Animated recreations of how each product works — built with pure CSS, SVG and JavaScript.</p>
+
+    <!-- OCEAN TRACKING -->
+    <article class="showcase reveal">
+      <div class="showcase-copy">
+        <p class="project-tag">INTEMO · REAL-TIME · KAFKA</p>
+        <h3>🌊 Ocean Tracking</h3>
+        <p>Live vessel tracking for logistics teams. AIS position signals stream through Kafka, webhooks push updates, and the map shows every vessel's route, speed and ETA in real time.</p>
+        <ul class="feature-list">
+          <li>⚡ Kafka event streams for vessel positions</li>
+          <li>📡 AIS + webhook integrations</li>
+          <li>🗺️ Live route, ETA &amp; status tracking</li>
+        </ul>
+        <div class="tags" data-tags="kafka,java,spring,react,postgresql"></div>
+        <span class="project-note">● Production system</span>
+      </div>
+      <div class="mock ocean-mock" aria-hidden="true">
+        <div class="mock-head"><span class="live-dot"></span> LIVE TRACKING <span class="mock-clock" id="oceanClock">--:--:--</span></div>
+        <svg class="ocean-map" viewBox="0 0 520 260" role="img" aria-label="Animated vessel route map">
+          <defs>
+            <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062a3a"/><stop offset="1" stop-color="#04121f"/></linearGradient>
+            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+          </defs>
+          <rect width="520" height="260" fill="url(#sea)"/>
+          <g stroke="#22d3ee22"><path d="M0 52H520M0 104H520M0 156H520M0 208H520M86 0V260M172 0V260M258 0V260M344 0V260M430 0V260"/></g>
+          <path d="M20 210 C120 160 150 220 240 150 S400 60 500 70" fill="none" stroke="#164e63" stroke-width="26" stroke-linecap="round" opacity=".45"/>
+          <path id="routePath" d="M42 206 C140 150 190 196 268 132 S410 58 478 66" fill="none" stroke="url(#routeGrad)" stroke-width="3" stroke-dasharray="8 7" class="route-anim"/>
+          <circle cx="42" cy="206" r="7" fill="#22d3ee" class="port-pulse"/><circle cx="478" cy="66" r="7" fill="#facc15" class="port-pulse"/>
+          <text x="30" y="232" fill="#a5f3fc" font-size="12" font-family="JetBrains Mono">CHENNAI</text>
+          <text x="428" y="48" fill="#fde68a" font-size="12" font-family="JetBrains Mono">SINGAPORE</text>
+          <g class="vessel">
+            <circle r="16" fill="#22d3ee33"/><text text-anchor="middle" dy="7" font-size="22">🚢</text>
+            <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#routePath"/></animateMotion>
+          </g>
+        </svg>
+        <div class="ocean-cards">
+          <div><small>VESSEL</small><b>MV Aurora</b></div>
+          <div><small>SPEED</small><b id="vesselSpeed">14.2 kn</b></div>
+          <div><small>ETA</small><b>2d 06h</b></div>
+          <div><small>STATUS</small><b class="ok-text">● On route</b></div>
+        </div>
+        <div class="event-feed" id="eventFeed"></div>
+      </div>
+    </article>
+
+    <!-- INQUIRY TO QUOTE -->
+    <article class="showcase reverse reveal">
+      <div class="showcase-copy">
+        <p class="project-tag">INTEMO · MICROSERVICES · REACT</p>
+        <h3>📄 Inquiry-to-Quote</h3>
+        <p>Enterprise logistics quoting, from customer inquiry to approved quote. Sales teams build line items, the system calculates totals server-side, and every quote moves through a clear approval workflow.</p>
+        <ul class="feature-list">
+          <li>🧮 Server-side pricing &amp; totals</li>
+          <li>🔐 Spring Security + role-based access</li>
+          <li>🤖 Spring AI / LLM-assisted workflows</li>
+        </ul>
+        <div class="tags" data-tags="java,spring,react,postgresql,typescript"></div>
+        <span class="project-note">● Production system</span>
+      </div>
+      <div class="mock quote-mock" aria-hidden="true">
+        <div class="mock-head">📄 QUOTE #Q-2841 <span class="quote-status" id="quoteStatus">DRAFT</span></div>
+        <div class="workflow" id="workflow">
+          <div class="wf-step active"><i>1</i><span>Inquiry</span></div><div class="wf-line"><i></i></div>
+          <div class="wf-step"><i>2</i><span>Draft</span></div><div class="wf-line"><i></i></div>
+          <div class="wf-step"><i>3</i><span>Sent</span></div><div class="wf-line"><i></i></div>
+          <div class="wf-step"><i>4</i><span>Approved ✓</span></div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-row head"><span>Line item</span><span>Qty</span><span>Amount</span></div>
+          <div class="quote-row"><span>🚢 Ocean freight — Chennai → Singapore</span><span>2 TEU</span><span>₹1,84,000</span></div>
+          <div class="quote-row"><span>🏭 Warehousing &amp; handling</span><span>14 days</span><span>₹42,500</span></div>
+          <div class="quote-row"><span>🚚 Last-mile delivery</span><span>1</span><span>₹18,750</span></div>
+          <div class="quote-row tax"><span>GST (18%)</span><span></span><span>₹44,145</span></div>
+          <div class="quote-total"><span>Total</span><b id="quoteTotal">₹0</b></div>
+        </div>
+        <div class="quote-actions"><span class="qa-btn ghost-btn">Save draft</span><span class="qa-btn send-btn" id="sendBtn">Send quote →</span></div>
+      </div>
+    </article>
+
+    <!-- EVINDIA -->
+    <article class="showcase reveal">
+      <div class="showcase-copy">
+        <p class="project-tag">EVINDIA · EV MARKETPLACE</p>
+        <h3>⚡ EVINDIA</h3>
+        <p>India's EV discovery platform — find electric cars, bikes and scooters by budget and range, compare models, and stay updated with EV news. Built full-stack with React, Next.js and Node services.</p>
+        <ul class="feature-list">
+          <li>🔋 Budget &amp; range finder</li>
+          <li>🚗 EV catalogue, comparison &amp; news</li>
+          <li>💳 Payments &amp; order flows</li>
+        </ul>
+        <div class="tags" data-tags="react,nextjs,nodejs,mongodb,javascript"></div>
+        <a class="project-link" href="https://evindia.online" target="_blank" rel="noopener">Visit evindia.online ↗</a>
+      </div>
+      <div class="mock ev-mock" aria-hidden="true">
+        <div class="browser-bar"><i></i><i></i><i></i><span>🔒 evindia.online</span></div>
+        <div class="ev-hero">
+          <p class="ev-logo">⚡ EV<span>INDIA</span></p>
+          <h4>Find your perfect<br>Electric Vehicle</h4>
+          <p>India's EV marketplace — cars, bikes &amp; scooters</p>
+        </div>
+        <div class="ev-finder">
+          <div class="ev-slider-row"><span>💰 Budget</span><b id="budgetVal">₹15 Lakh</b></div>
+          <div class="ev-slider"><i id="budgetBar"></i><em id="budgetKnob"></em></div>
+          <div class="ev-slider-row"><span>🔋 Range</span><b id="rangeVal">350 km</b></div>
+          <div class="ev-slider"><i id="rangeBar"></i><em id="rangeKnob"></em></div>
+        </div>
+        <div class="ev-cards">
+          <div class="ev-card"><div class="ev-art">🚗</div><b>Electric SUV</b><small>₹14.9 L · 420 km</small><span class="ev-badge">Best match</span></div>
+          <div class="ev-card"><div class="ev-art">🛵</div><b>E-Scooter</b><small>₹1.2 L · 110 km</small><span class="ev-badge alt">City pick</span></div>
+          <div class="ev-card"><div class="ev-art">🏍️</div><b>E-Bike</b><small>₹1.8 L · 160 km</small><span class="ev-badge alt">Sport</span></div>
+        </div>
+        <div class="ev-news"><span>📰 EV News</span><p id="evNews">New fast-charging stations announced across Tamil Nadu highways…</p></div>
+      </div>
+    </article>
   </section>
 
-  <!-- CONTACT -->
   <section id="contact" class="section contact">
     <p class="eyebrow reveal">06 · Contact</p>
     <h2 class="reveal">Let's build something<br><span class="grad">reliable.</span></h2>
     <p class="section-lede reveal">The fastest way to reach me is email. I usually reply within a day.</p>
+    <a class="btn primary resume-big reveal" href="Surya_Palanisamy_Resume.pdf" download>↓ Download my Resume (PDF)</a>
     <div class="contact-cards">
       <a class="contact-card reveal" href="mailto:suryaraju2412@gmail.com"><small>EMAIL</small><b>suryaraju2412@gmail.com</b><span>↗</span></a>
       <a class="contact-card reveal" href="https://www.linkedin.com/in/suryapalanisamy" target="_blank" rel="noopener"><small>LINKEDIN</small><b>linkedin.com/in/suryapalanisamy</b><span>↗</span></a>
       <a class="contact-card reveal" href="https://github.com/Surya241200" target="_blank" rel="noopener"><small>GITHUB</small><b>github.com/Surya241200</b><span>↗</span></a>
+      <a class="contact-card reveal" href="Surya_Palanisamy_Resume.pdf" download><small>RESUME</small><b>Surya_Palanisamy_Resume.pdf</b><span>↓</span></a>
     </div>
   </section>
 </main>
 
 <footer>
   <p>© <span id="year"></span> Surya Palanisamy · Chennai, India</p>
-  <p class="foot-note">Built with HTML, CSS, JavaScript, Three.js & GSAP. No templates harmed.</p>
+  <p class="foot-note">Built with HTML, CSS, JavaScript, Three.js &amp; GSAP. Project visuals are animated recreations.</p>
   <a href="#top">Back to top ↑</a>
 </footer>
 
