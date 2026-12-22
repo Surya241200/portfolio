@@ -63,7 +63,7 @@
     intellij: { name: "IntelliJ IDEA", icon: "intellij/intellij-original.svg" },
     vscode: { name: "VS Code", icon: "vscode/vscode-original.svg" },
     linux: { name: "Linux", icon: "linux/linux-original.svg" },
-    maven: { name: "Maven", icon: "maven/maven-original.svg" }
+    gradle: { name: "Gradle", icon: "gradle/gradle-original.svg" }
   };
 
   /* Hero icons + slim marquee + grouped stack list + tags */
@@ -82,7 +82,7 @@
     { title: "Backend", icon: "⚙️", keys: ["java", "spring", "security", "hibernate", "microservices", "nodejs", "nestjs", "express"] },
     { title: "Frontend", icon: "🎨", keys: ["react", "typescript", "javascript", "nextjs", "redux", "html5", "css3", "tailwind"] },
     { title: "Data & Messaging", icon: "🗄️", keys: ["postgresql", "mongodb", "kafka"] },
-    { title: "Tools", icon: "🧰", keys: ["docker", "git", "maven", "swagger", "postman", "intellij", "vscode", "linux"] }
+    { title: "Tools", icon: "🧰", keys: ["docker", "git", "gradle", "swagger", "postman", "intellij", "vscode", "linux"] }
   ];
   document.getElementById("techGroups").innerHTML = TECH_GROUPS.map(function (g) {
     return '<div class="tech-group"><h4>' + g.icon + " " + g.title + '</h4><ul>' +
@@ -102,7 +102,7 @@
     { key: "J", tech: "java", tag: "BACKEND", level: 92, label: "Expert · 5 years", desc: "My core language for five years — modern Java with records, sealed types and deep Collections / concurrency knowledge." },
     { key: "S", tech: "spring", tag: "BACKEND", level: 92, label: "Expert · 5 years", desc: "Production microservices with Spring Cloud Gateway, Eureka, JPA/Hibernate and Spring AI integrations." },
     { key: "R", tech: "react", tag: "FRONTEND", level: 90, label: "Expert · 5 years", desc: "Five years of React product work — dashboards, marketplaces and enterprise UIs with TypeScript." },
-    { key: "K", tech: "kafka", tag: "MESSAGING", level: 84, label: "Advanced", desc: "Event-driven systems for live vessel tracking — producers, consumers, webhooks and reliable stream processing." },
+    { key: "K", tech: "kafka", tag: "MESSAGING", level: 84, label: "Advanced", desc: "Event-driven systems for shipment milestone updates and vessel updates — producers, consumers, webhooks and reliable stream processing." },
     { key: "P", tech: "postgresql", tag: "DATA", level: 86, label: "Advanced", desc: "Schema design, complex queries, indexing and optimisation, with Liquibase-managed migrations." },
     { key: "T", tech: "typescript", tag: "FRONTEND", level: 88, label: "Advanced", desc: "Type-safe React and Node codebases — the default for every frontend I ship." },
     { key: "M", tech: "microservices", tag: "ARCHITECTURE", level: 88, label: "Advanced", desc: "Service boundaries, API gateways, service discovery, resilience and honest trade-offs at scale." },
@@ -180,12 +180,12 @@
   /* Ocean Tracking live feed */
   var feed = document.getElementById("eventFeed");
   var events = [
-    "AIS position received · 13.08°N 80.29°E",
-    "Kafka consumer lag 42ms · topic vessel-positions",
-    "Webhook delivered · ETA recalculated",
-    "Speed update · 14.2 kn · heading 118°",
-    "Port geofence check · Chennai departure confirmed",
-    "Weather overlay synced · Bay of Bengal"
+    "Milestone update · Container Pickup confirmed · MSKU-482910",
+    "Kafka stream · milestone-updates · Gate In received",
+    "Milestone update · Loaded on Vessel · MV Aurora",
+    "Vessel update · AIS position 13.08°N 80.29°E · 14.2 kn",
+    "Kafka stream · vessel-updates · ETA recalculated",
+    "Milestone update · In Transit · next: Arrived Singapore"
   ];
   var ei = 0;
   function pushEvent() {
@@ -203,6 +203,27 @@
   }
   pushEvent(); pushEvent(); pushEvent();
   if (!reduced) setInterval(pushEvent, 2800);
+
+
+  /* Ocean Tracking milestone progress */
+  var milestoneItems = document.querySelectorAll("#milestoneTrack li");
+  var milestoneProgress = document.getElementById("milestoneProgress");
+  var milestoneCurrent = document.getElementById("milestoneCurrent");
+  var milestoneNames = ["Container Pickup","Gate In","Loaded on Vessel","Vessel Departed","In Transit","Arrived","Discharged","Delivered","Container Returned"];
+  var milestoneStage = 4;
+  function runMilestones() {
+    milestoneItems.forEach(function (li, i) {
+      li.classList.toggle("done", i < milestoneStage);
+      li.classList.toggle("current", i === milestoneStage);
+    });
+    if (milestoneProgress) milestoneProgress.style.width = (milestoneStage / (milestoneNames.length - 1) * 100) + "%";
+    if (milestoneCurrent) milestoneCurrent.textContent = "Current milestone: " + milestoneNames[milestoneStage];
+    milestoneStage = milestoneStage >= milestoneNames.length - 1 ? 0 : milestoneStage + 1;
+  }
+  if (milestoneItems.length) {
+    if (reduced) { milestoneStage = 4; runMilestones(); }
+    else { runMilestones(); setInterval(runMilestones, 2400); }
+  }
 
   /* Inquiry-to-Quote workflow loop */
   var steps = document.querySelectorAll("#workflow .wf-step");

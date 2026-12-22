@@ -9,7 +9,7 @@ A fully animated, interactive portfolio website for **Surya Palanisamy**, Java F
 - **Premium typography** — Space Grotesk headings, Plus Jakarta Sans body, JetBrains Mono for code/labels
 - **Technology icons everywhere** — Devicon CDN icons on keycaps, skill panel, marquee, grouped complete-stack list inside the same Tech Stack section and project/experience tags, with text/emoji fallback if an icon fails
 - **Animated project showcases** (pure CSS/SVG/JS recreations, no external images):
-  - 🌊 **Ocean Tracking** — animated SVG route map with a moving vessel, live event feed, speed/ETA/status cards
+  - 🌊 **Ocean Tracking** — shipment-level milestone tracking from container pickup to container return, animated milestone timeline, vessel details, SVG route map with moving vessel, and Kafka milestone/vessel update feed
   - 📄 **Inquiry-to-Quote** — looping Inquiry → Draft → Sent → Approved workflow, quote line items with counting total
   - ⚡ **EVINDIA** — browser-frame mockup of [evindia.online](https://evindia.online) with animated budget/range finder sliders, EV cards and rotating EV news
 - **Resume download** — buttons in the nav, hero and contact section (`Surya_Palanisamy_Resume.pdf`)
@@ -36,6 +36,9 @@ Push to a GitHub repository, then **Settings → Pages** → source `main` branc
 
 - Experience: Intemo Technologies (Dec 2023–present, Inquiry-to-Quote + Ocean Tracking), EVINDIA (Dec 2021–Dec 2023), BE Mechanical Engineering, Jeppiaar Engineering College (2017–2021)
 - Projects: Ocean Tracking, Inquiry-to-Quote, [EVINDIA](https://evindia.online)
-- Contact: suryaraju2412@gmail.com · [LinkedIn](https://www.linkedin.com/in/suryapalanisamy) · [GitHub](https://github.com/Surya241200)
+- Contact: +91 88709 55141 · suryaraju2412@gmail.com · [LinkedIn](https://www.linkedin.com/in/suryapalanisamy) · [GitHub](https://github.com/Surya241200)
 
 Original code, written from scratch. Project visuals are animated recreations, not screenshots.
+
+- Build tool: Gradle
+- Photo: `surya.jpg` in animated hero portrait

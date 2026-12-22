@@ -42,8 +42,16 @@
         <span><b>5+</b> years experience</span><span><b>3</b> products built</span><span><b>12+</b> core technologies</span>
       </div>
     </div>
-    <div class="hero-card reveal" aria-hidden="true">
-      <div class="code-window">
+    <div class="hero-card reveal">
+      <div class="portrait-wrap" aria-label="Photo of Surya Palanisamy">
+        <div class="portrait-ring"><img class="portrait" src="surya.jpg" alt="Surya Palanisamy"></div>
+        <span class="orbit-badge ob1" title="Java">☕</span>
+        <span class="orbit-badge ob2" title="React">⚛️</span>
+        <span class="orbit-badge ob3" title="Kafka">≋</span>
+        <span class="orbit-badge ob4" title="Spring Boot">🍃</span>
+        <p class="portrait-caption">Surya Palanisamy · Chennai</p>
+      </div>
+      <div class="code-window" aria-hidden="true">
         <div class="code-head"><i></i><i></i><i></i><span>Surya.java</span></div>
         <pre><code><span class="k">public class</span> <span class="t">Surya</span> {
   String role = <span class="s">"Java Full Stack Developer"</span>;
@@ -66,7 +74,7 @@
     <h2 class="reveal">Engineer first,<br><span class="grad">product-minded always.</span></h2>
     <div class="about-grid">
       <p class="reveal">I'm a Java Full Stack Developer with 5 years of experience building enterprise web applications end to end — from Spring Boot microservices and Kafka event pipelines to React interfaces people use every day.</p>
-      <p class="reveal">At Intemo Technologies I work on <b>Inquiry-to-Quote</b> and <b>Ocean Tracking</b>, a live vessel-tracking platform. Before that I built <b>EVINDIA</b>, an EV marketplace platform. I care about clean architecture, honest trade-offs and software that survives production.</p>
+      <p class="reveal">At Intemo Technologies I work on <b>Inquiry-to-Quote</b> and <b>Ocean Tracking</b>, a shipment-level milestone tracking platform — from container pickup to container return, with vessel details and vessel tracking. Before that I built <b>EVINDIA</b>, an EV marketplace platform. I care about clean architecture, honest trade-offs and software that survives production.</p>
     </div>
     <div class="stats">
       <div class="stat reveal"><b data-count="5">0</b><span>Years of experience</span></div>
@@ -108,9 +116,9 @@
             <div class="boot" id="bootText">$ surya --boot<br>loading projects…<br><span class="ok">● ready</span></div>
             <div class="screen-projects">
               <p class="screen-title">~/projects</p>
-              <div class="screen-row"><b>🌊 Ocean Tracking</b><span>Kafka · Live vessel data</span></div>
+              <div class="screen-row"><b>🌊 Ocean Tracking</b><span>Shipment milestones · Vessel tracking</span></div>
               <div class="screen-row"><b>📄 Inquiry-to-Quote</b><span>Microservices · React</span></div>
-              <div class="screen-row"><b>⚡ EVINDIA</b><span>EV marketplace · Payments</span></div>
+              <div class="screen-row"><b>⚡ EVINDIA</b><span>EV marketplace · Listings</span></div>
             </div>
           </div>
         </div>
@@ -128,13 +136,13 @@
       <article class="job reveal">
         <p class="job-date">DEC 2023 — PRESENT · CHENNAI</p>
         <h3>Full Stack Developer · Intemo Technologies</h3>
-        <p>Building <b>Inquiry-to-Quote</b> — Java 21, Spring Boot microservices, Spring Cloud Gateway/Eureka, Spring Security, JPA/Hibernate, Kafka, PostgreSQL and React, with Spring AI / LLM integrations. Also building <b>Ocean Tracking</b> with Kafka, webhooks and AIS vessel data. Code reviews, release coordination and production support.</p>
+        <p>Building <b>Inquiry-to-Quote</b> — Java 21, Spring Boot microservices, Spring Cloud Gateway/Eureka, Spring Security, JPA/Hibernate, Kafka, PostgreSQL and React, with Spring AI / LLM integrations. Also building <b>Ocean Tracking</b> — shipment-level milestone tracking from container pickup to container return, with vessel details and vessel tracking; Kafka streams carry milestone updates and vessel updates, alongside webhooks and AIS data. Code reviews, release coordination and production support.</p>
         <div class="tags" data-tags="java,spring,react,kafka,postgresql,microservices"></div>
       </article>
       <article class="job reveal">
         <p class="job-date">DEC 2021 — DEC 2023</p>
         <h3>Full Stack Developer · EVINDIA</h3>
-        <p>Built an EV marketplace platform end to end — React/Next.js storefront, REST APIs, authentication, payment-gateway integration and order flows, with Node.js/Express and MongoDB services.</p>
+        <p>Built an EV marketplace platform end to end — React/Next.js storefront, REST APIs, authentication and marketplace APIs, with Node.js/Express and MongoDB services.</p>
         <div class="tags" data-tags="react,nextjs,nodejs,mongodb,typescript"></div>
       </article>
       <article class="job reveal">
@@ -156,11 +164,12 @@
       <div class="showcase-copy">
         <p class="project-tag">INTEMO · REAL-TIME · KAFKA</p>
         <h3>🌊 Ocean Tracking</h3>
-        <p>Live vessel tracking for logistics teams. AIS position signals stream through Kafka, webhooks push updates, and the map shows every vessel's route, speed and ETA in real time.</p>
+        <p>Shipment-level milestone tracking for logistics teams — every container followed from pickup to return, together with vessel details and live vessel tracking. Kafka streams carry milestone updates and vessel updates, webhooks push changes, and the map shows route, speed and ETA in real time.</p>
         <ul class="feature-list">
-          <li>⚡ Kafka event streams for vessel positions</li>
+          <li>📦 Shipment milestones — container pickup to container return</li>
+          <li>⚡ Kafka streams for milestone updates &amp; vessel updates</li>
           <li>📡 AIS + webhook integrations</li>
-          <li>🗺️ Live route, ETA &amp; status tracking</li>
+          <li>🚢 Vessel details, route, ETA &amp; live vessel tracking</li>
         </ul>
         <div class="tags" data-tags="kafka,java,spring,react,postgresql"></div>
         <span class="project-note">● Production system</span>
@@ -189,6 +198,27 @@
           <div><small>SPEED</small><b id="vesselSpeed">14.2 kn</b></div>
           <div><small>ETA</small><b>2d 06h</b></div>
           <div><small>STATUS</small><b class="ok-text">● On route</b></div>
+        </div>
+        <div class="milestone-panel">
+          <p class="milestone-title">SHIPMENT MILESTONES · CONTAINER MSKU-482910</p>
+          <ol class="milestones" id="milestoneTrack">
+            <li><i>📦</i><span>Container Pickup</span></li>
+            <li><i>🏗️</i><span>Gate In</span></li>
+            <li><i>🚢</i><span>Loaded on Vessel</span></li>
+            <li><i>⚓</i><span>Vessel Departed</span></li>
+            <li><i>🌊</i><span>In Transit</span></li>
+            <li><i>📍</i><span>Arrived</span></li>
+            <li><i>🏭</i><span>Discharged</span></li>
+            <li><i>🚚</i><span>Delivered</span></li>
+            <li><i>↩️</i><span>Container Returned</span></li>
+          </ol>
+          <div class="milestone-bar"><i id="milestoneProgress"></i></div>
+          <p class="milestone-current" id="milestoneCurrent">Current milestone: In Transit</p>
+        </div>
+        <div class="vessel-details">
+          <div><small>VESSEL DETAILS</small><b>MV Aurora · IMO 9823417</b></div>
+          <div><small>VOYAGE</small><b>AU-214 · Chennai → Singapore</b></div>
+          <div><small>CONTAINER</small><b>MSKU-482910 · 40ft HC</b></div>
         </div>
         <div class="event-feed" id="eventFeed"></div>
       </div>
@@ -237,7 +267,7 @@
         <ul class="feature-list">
           <li>🔋 Budget &amp; range finder</li>
           <li>🚗 EV catalogue, comparison &amp; news</li>
-          <li>💳 Payments &amp; order flows</li>
+          <li>🔐 Authentication &amp; marketplace APIs</li>
         </ul>
         <div class="tags" data-tags="react,nextjs,nodejs,mongodb,javascript"></div>
         <a class="project-link" href="https://evindia.online" target="_blank" rel="noopener">Visit evindia.online ↗</a>
@@ -268,9 +298,10 @@
   <section id="contact" class="section contact">
     <p class="eyebrow reveal">06 · Contact</p>
     <h2 class="reveal">Let's build something<br><span class="grad">reliable.</span></h2>
-    <p class="section-lede reveal">The fastest way to reach me is email. I usually reply within a day.</p>
+    <p class="section-lede reveal">Call or email me — I usually reply within a day.</p>
     <a class="btn primary resume-big reveal" href="Surya_Palanisamy_Resume.pdf" download>↓ Download my Resume (PDF)</a>
     <div class="contact-cards">
+      <a class="contact-card reveal" href="tel:+918870955141"><small>MOBILE</small><b>+91 88709 55141</b><span>📞</span></a>
       <a class="contact-card reveal" href="mailto:suryaraju2412@gmail.com"><small>EMAIL</small><b>suryaraju2412@gmail.com</b><span>↗</span></a>
       <a class="contact-card reveal" href="https://www.linkedin.com/in/suryapalanisamy" target="_blank" rel="noopener"><small>LINKEDIN</small><b>linkedin.com/in/suryapalanisamy</b><span>↗</span></a>
       <a class="contact-card reveal" href="https://github.com/Surya241200" target="_blank" rel="noopener"><small>GITHUB</small><b>github.com/Surya241200</b><span>↗</span></a>
@@ -281,7 +312,7 @@
 
 <footer>
   <p>© <span id="year"></span> Surya Palanisamy · Chennai, India</p>
-  <p class="foot-note">Built with HTML, CSS, JavaScript, Three.js &amp; GSAP. Project visuals are animated recreations.</p>
+  <p class="foot-note"><a href="tel:+918870955141">📱 +91 88709 55141</a></p>
   <a href="#top">Back to top ↑</a>
 </footer>
 
